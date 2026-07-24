@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * デザイントークン（ブランドカラー）
+ * -----------------------------------------------------------------------------
+ * 配色案の切り替えは、この :root の値を差し替えるだけで完了します。
+ * 候補パレット（docs/05-design-system.md 参照）:
+ *   A. 新緑（継承・現代化 / 既定）  primary #15803D / accent #D9F99D
+ *   B. シビック・ティール          primary #0F766E / accent #FDE68A
+ *   C. フォレスト&ライム            primary #166534 / accent #A3E635
+ *   D. アース&グロウ               primary #4D7C0F / accent #FED7AA
+ */
+:root {
+  /* Palette A: 新緑（既定）— 値は "R G B" 形式（Tailwind の透明度修飾子 /xx に対応） */
+  --color-primary: 21 128 61; /* #15803D */
+  --color-primary-dark: 20 83 45; /* #14532D */
+  --color-accent: 217 249 157; /* #D9F99D */
+  --color-accent-ink: 63 98 18; /* #3F6212 */
+  --color-ink: 20 38 28; /* #14261C */
+  --color-muted: 91 107 98; /* #5B6B62 */
+  --color-bg: 251 252 249; /* #FBFCF9 */
+  --color-surface: 255 255 255; /* #FFFFFF */
+  --color-border: 227 235 228; /* #E3EBE4 */
+
+  --header-h: 4rem;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: rgb(var(--color-bg));
+  color: rgb(var(--color-ink));
+  font-family: theme('fontFamily.sans');
+  line-height: 1.8;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* フォーカスの可視化（アクセシビリティ） */
+:focus-visible {
+  outline: 2px solid rgb(var(--color-primary));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@layer components {
+  /* 中央寄せコンテナ */
+  .container-page {
+    @apply mx-auto w-full max-w-content px-5 sm:px-6 lg:px-8;
+  }
+
+  /* ボタン */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-medium transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-primary text-white hover:bg-primary-dark;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-primary-dark hover:border-primary hover:bg-primary/5;
+  }
+
+  /* セクション見出し（英語 + 日本語） */
+  .eyebrow {
+    @apply font-display text-sm font-medium tracking-wide text-primary;
+  }
+}

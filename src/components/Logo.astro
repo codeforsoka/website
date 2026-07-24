@@ -1,0 +1,37 @@
+---
+// ロゴマーク（概念案 / Phase 2 で最終確定）。
+// 「開いた C（コミュニティ）+ 新芽（草加・成長）」をモチーフにした暫定シンボル。
+interface Props {
+  size?: number;
+  withText?: boolean;
+  class?: string;
+}
+const { size = 34, withText = true, class: className = '' } = Astro.props;
+---
+
+<span class={`inline-flex items-center gap-2 ${className}`}>
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 48 48"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+    role="img"
+  >
+    <path
+      class="stroke-primary"
+      d="M34 12a17 17 0 1 0 5 20"
+      stroke-width="5"
+      stroke-linecap="round"
+    ></path>
+    <path class="stroke-primary-dark" d="M24 40V22" stroke-width="4" stroke-linecap="round"></path>
+    <path class="fill-accent" d="M24 26c-6 0-11-3-11-10 7 0 11 3 11 10z"></path>
+    <path class="fill-primary" d="M24 23c5.5 0 10-3 10-9-5.5 0-10 3-10 9z"></path>
+  </svg>
+  {
+    withText && (
+      <span class="font-display text-lg font-medium tracking-tight text-ink">Code for SOKA</span>
+    )
+  }
+</span>
