@@ -16,7 +16,8 @@
   /* Palette A: 新緑（既定）— 値は "R G B" 形式（Tailwind の透明度修飾子 /xx に対応） */
   --color-primary: 21 128 61; /* #15803D */
   --color-primary-dark: 20 83 45; /* #14532D */
-  --color-accent: 217 249 157; /* #D9F99D */
+  --color-accent: 217 249 157; /* #D9F99D 淡いライム（バッジ・装飾面） */
+  --color-accent-strong: 132 204 22; /* #84CC16 鮮やかなライム（ロゴの葉） */
   --color-accent-ink: 63 98 18; /* #3F6212 */
   --color-ink: 20 38 28; /* #14261C */
   --color-muted: 91 107 98; /* #5B6B62 */

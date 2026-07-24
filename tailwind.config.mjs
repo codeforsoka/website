@@ -12,6 +12,7 @@ export default {
         },
         accent: {
           DEFAULT: 'rgb(var(--color-accent) / <alpha-value>)',
+          strong: 'rgb(var(--color-accent-strong) / <alpha-value>)',
           ink: 'rgb(var(--color-accent-ink) / <alpha-value>)',
         },
         ink: 'rgb(var(--color-ink) / <alpha-value>)',
