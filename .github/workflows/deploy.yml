@@ -24,6 +24,8 @@ jobs:
       - name: Build with Astro
         uses: withastro/action@v3
         with:
+          # pnpm 10 は Node.js 22.13+ が必要
+          node-version: 22
           package-manager: pnpm@latest
 
   deploy:
