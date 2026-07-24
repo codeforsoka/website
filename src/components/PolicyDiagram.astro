@@ -1,0 +1,80 @@
+---
+// 活動方針の一枚絵（RESEARCH ⇄ PROTOTYPE の循環）。
+// ブランドのトンマナ（緑・新芽のライム・やわらかい角丸）で表現。
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 880 470"
+  role="img"
+  aria-labelledby="policy-title policy-desc"
+  class={className}
+  xmlns="http://www.w3.org/2000/svg"
+  font-family='"Noto Sans JP", system-ui, sans-serif'
+>
+  <title id="policy-title">活動方針：RESEARCH と PROTOTYPE の循環</title>
+  <desc id="policy-desc">
+    RESEARCH（地域課題について調査し、意見を出し合い、解決する課題を定める）と PROTOTYPE（課題解決のための手段をともに考え、小さく作って試す）を往復します。課題を元に解決手段を模索し（RESEARCH →
+    PROTOTYPE）、解決手段を試して課題の解像度を上げます（PROTOTYPE → RESEARCH）。
+  </desc>
+
+  <defs>
+    <marker
+      id="policyArrow"
+      markerUnits="userSpaceOnUse"
+      markerWidth="34"
+      markerHeight="34"
+      viewBox="0 0 10 10"
+      refX="6.5"
+      refY="5"
+      orient="auto"
+    >
+      <path d="M0 1 L9 5 L0 9 Z" fill="#84CC16"></path>
+    </marker>
+  </defs>
+
+  <!-- PROTOTYPE（左） -->
+  <circle cx="180" cy="215" r="140" fill="#F5FAEF" stroke="#15803D" stroke-width="7"></circle>
+  <text x="180" y="158" text-anchor="middle" font-size="32" font-weight="700" fill="#15803D"
+    >PROTOTYPE</text
+  >
+  <text x="180" y="205" text-anchor="middle" font-size="20" fill="#14261C">課題解決のための手段を</text>
+  <text x="180" y="234" text-anchor="middle" font-size="20" fill="#14261C">ともに考え、</text>
+  <text x="180" y="263" text-anchor="middle" font-size="20" fill="#14261C">小さく作って試す</text>
+
+  <!-- RESEARCH（右） -->
+  <circle cx="700" cy="215" r="140" fill="#F5FAEF" stroke="#15803D" stroke-width="7"></circle>
+  <text x="700" y="158" text-anchor="middle" font-size="32" font-weight="700" fill="#15803D"
+    >RESEARCH</text
+  >
+  <text x="700" y="205" text-anchor="middle" font-size="20" fill="#14261C">地域課題について調査し、</text>
+  <text x="700" y="234" text-anchor="middle" font-size="20" fill="#14261C">意見を出し合い、</text>
+  <text x="700" y="263" text-anchor="middle" font-size="20" fill="#14261C">解決する課題を定める</text>
+
+  <!-- 上の矢印（PROTOTYPE → RESEARCH） -->
+  <path
+    d="M326 196 C 388 158, 492 158, 552 194"
+    fill="none"
+    stroke="#84CC16"
+    stroke-width="15"
+    stroke-linecap="round"
+    marker-end="url(#policyArrow)"
+  ></path>
+  <text x="440" y="96" text-anchor="middle" font-size="19" fill="#14261C">解決手段を試して、</text>
+  <text x="440" y="123" text-anchor="middle" font-size="19" fill="#14261C">課題の解像度を上げる</text>
+
+  <!-- 下の矢印（RESEARCH → PROTOTYPE） -->
+  <path
+    d="M554 236 C 492 274, 388 274, 328 238"
+    fill="none"
+    stroke="#84CC16"
+    stroke-width="15"
+    stroke-linecap="round"
+    marker-end="url(#policyArrow)"
+  ></path>
+  <text x="440" y="352" text-anchor="middle" font-size="19" fill="#14261C">課題を元に、</text>
+  <text x="440" y="379" text-anchor="middle" font-size="19" fill="#14261C">解決手段を模索する</text>
+</svg>

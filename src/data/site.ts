@@ -85,7 +85,7 @@ export const prototypes: {
     description:
       '音声で質問すると、背景知識やエージェントの性格をふまえて ChatGPT が応答する「音声による人格」。同じ質問でも状況によって欲しい答えは変わる——シチュエーションに応じた前提を加えることで、たとえば市役所受付の案内のように、その人に合った回答を返します。',
     award: '戸田市 ChatGPT ハッカソン 市長賞',
-    links: [],
+    links: [{ label: '紹介動画', href: 'https://www.youtube.com/watch?v=dt-Z0eo_q5s' }],
   },
   {
     name: 'SOSend',
