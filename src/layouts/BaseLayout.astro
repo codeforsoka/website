@@ -17,19 +17,29 @@ const {
   image = site.ogImage,
 } = Astro.props;
 
+// ベースパス（例: '/website/'）とサイトURLは astro.config を単一の情報源とする。
+// これにより Phase 4 の独自ドメイン移行（root配信）でもコード変更なしで追従できる。
+const base = import.meta.env.BASE_URL;
+const siteUrl = Astro.site ?? new URL(site.url);
+// base の末尾スラッシュ有無に依らず、常にスラッシュ1つで連結する
+const withBase = (p: string) => `${base.replace(/\/$/, '')}/${p.replace(/^\//, '')}`;
+
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} — ${site.slogan}`;
-const canonical = new URL(Astro.url.pathname, site.url).href;
-const ogImageUrl = new URL(image, site.url).href;
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const faviconHref = withBase('favicon.svg');
+const ogImageUrl = new URL(withBase(image), siteUrl).href;
+const logoUrl = new URL(faviconHref, siteUrl).href;
+const orgUrl = new URL(base, siteUrl).href;
 
 // 構造化データ（JSON-LD）: 団体情報
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
   name: site.name,
-  url: site.url,
+  url: orgUrl,
   slogan: site.slogan,
   description: site.description,
-  logo: new URL('/favicon.svg', site.url).href,
+  logo: logoUrl,
   areaServed: site.area,
   sameAs: [links.connpass, ...socials.map((s) => s.href)].filter(
     (v, i, a) => a.indexOf(v) === i,
@@ -42,7 +52,7 @@ const orgJsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <link rel="canonical" href={canonical} />
 
     <title>{pageTitle}</title>

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://codeforsoka.org/sitemap-index.xml
+Sitemap: https://codeforsoka.github.io/website/sitemap-index.xml
