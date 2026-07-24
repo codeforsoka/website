@@ -1,6 +1,5 @@
 // サイト全体の設定・コンテンツ定数。
 // テキストやリンクの追加・変更はこのファイルを編集するだけで反映されます。
-// TODO(Phase 3): 現行サイトから未確定の情報（各リンクURL・説明文）を確定する。
 
 export const site = {
   name: 'Code for SOKA',
@@ -28,15 +27,14 @@ export const nav: { label: string; href: string }[] = [
 export const links = {
   connpass: 'https://codeforsoka.connpass.com/',
   code4japan: 'https://www.code4japan.org/',
-  // TODO(Phase 3): 議事録の実際のURLに差し替え
-  minutes: 'https://codeforsoka.connpass.com/',
+  minutes: 'https://drive.google.com/drive/folders/1uac8rqjdqKNE6MF5S5xU1Kdr1TJLjEBt',
 } as const;
 
-// SNS リンク（TODO(Phase 3): 実アカウントURLを設定。未設定のものは表示しない運用も可）
-export const socials: { label: string; href: string; icon: string }[] = [
-  { label: 'connpass', href: links.connpass, icon: 'connpass' },
-  // { label: 'X', href: 'https://x.com/...', icon: 'x' },
-  // { label: 'GitHub', href: 'https://github.com/codeforsoka', icon: 'github' },
+// SNS リンク
+export const socials: { label: string; href: string }[] = [
+  { label: 'X (Twitter)', href: 'https://x.com/codeforsoka' },
+  { label: 'Facebook', href: 'https://www.facebook.com/groups/1214411326130513' },
+  { label: 'Instagram', href: 'https://www.instagram.com/codeforsoka/' },
 ];
 
 // About セクション本文
@@ -45,22 +43,26 @@ export const about = {
   civictechNote: 'シビックテックとは（Code for Japan 公式サイト）',
 } as const;
 
-// Policy（活動方針）
-// TODO(Phase 3): 現行サイトの正確な活動方針テキストに差し替え。
-export const policies: { title: string; body: string }[] = [
-  {
-    title: '地域の課題からはじめる',
-    body: '草加市の暮らしにある「ちょっと困った」を起点に、当事者の声を聞きながらテーマを選びます。',
-  },
-  {
-    title: 'まず手を動かす',
-    body: '完璧な計画より、小さくつくって試すことを大切に。プロトタイプで可能性を確かめます。',
-  },
-  {
-    title: '誰でも参加できる',
-    body: 'エンジニアもそうでない人も歓迎。フラットに集まり、一緒にミライを試作します。',
-  },
-];
+// Policy（活動方針）— RESEARCH と PROTOTYPE を往復する循環モデル
+export const policyCycle = {
+  intro: '調査（RESEARCH）と試作（PROTOTYPE）を往復しながら、地域の課題解決に取り組みます。',
+  nodes: [
+    {
+      label: 'RESEARCH',
+      title: '調べて、課題を定める',
+      body: '地域課題について調査し、意見を出し合い、解決する課題を定める。',
+    },
+    {
+      label: 'PROTOTYPE',
+      title: '試作して、確かめる',
+      body: '課題解決のための手段をともに考え、小さく作って試す。',
+    },
+  ],
+  transitions: [
+    { from: 'RESEARCH', to: 'PROTOTYPE', text: '課題を元に、解決手段を模索する' },
+    { from: 'PROTOTYPE', to: 'RESEARCH', text: '解決手段を試して、課題の解像度を上げる' },
+  ],
+} as const;
 
 // Activity（もくもく会議）
 export const activity = {
@@ -69,22 +71,44 @@ export const activity = {
 } as const;
 
 // Prototype（プロトタイプ）
-// TODO(Phase 3): 各プロトタイプの説明文・リンク先URLを確定。
-export const prototypes: { name: string; description: string; href?: string }[] = [
+export const prototypes: {
+  name: string;
+  tagline: string;
+  description: string;
+  award?: string;
+  note?: string;
+  links: { label: string; href: string }[];
+}[] = [
   {
-    name: 'Vox Persona',
-    description: '市民の声を届けるためのプロトタイプ。',
+    name: 'VoxPersona',
+    tagline: '〜わかって、ChatGPT〜',
+    description:
+      '音声で質問すると、背景知識やエージェントの性格をふまえて ChatGPT が応答する「音声による人格」。同じ質問でも状況によって欲しい答えは変わる——シチュエーションに応じた前提を加えることで、たとえば市役所受付の案内のように、その人に合った回答を返します。',
+    award: '戸田市 ChatGPT ハッカソン 市長賞',
+    links: [],
   },
   {
     name: 'SOSend',
-    description: '地域の助け合いを支えるプロトタイプ。',
+    tagline: '救難信号アプリ',
+    description:
+      '赤ちゃん連れや車いすでも安心して外出できるように。周辺のバリアフリー情報や赤ちゃん休憩スポット（オープンデータ）を地図で確認でき、施設の中では「SOSend」で近くの人に助けを求められます。都知事杯オープンデータ・ハッカソン2023 応募作。',
+    note: '※デモは現状 PC の Safari のみ対応',
+    links: [
+      {
+        label: 'デモ（地図）',
+        href: 'https://codeforsoka.github.io/odhackathon2023/map/odhackathon-map/build/',
+      },
+      { label: 'デモ動画', href: 'https://youtu.be/_R7eU4iqWI8' },
+    ],
   },
 ];
 
 // Award（活動実績）
-export const awards: { title: string; org: string }[] = [
+export const awards: { title: string; org: string; date?: string; href?: string }[] = [
   {
     title: '市長賞 受賞',
     org: '戸田市主催「ChatGPT を活用したハッカソン」',
+    date: '2023年7月',
+    href: 'https://www.facebook.com/fumihitosugawara/posts/pfbid0uhY3D66uY8if4C9GVNAKqDcqXPWULZPte9xxEnEaknB9GEqxC5ZGhWUVSUWGmpqml',
   },
 ];
