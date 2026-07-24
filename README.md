@@ -6,8 +6,9 @@
 
 ## 現在のステータス
 
-Web サイトのフルリニューアルに向けて、**対応方針の策定フェーズ**です。
-技術選定・画面構成・デザインシステム・SEO・コンテンツ移行の方針を [`docs/`](docs/) にまとめています。
+Web サイトのフルリニューアルを進行中です（**Phase 1: 雛形＋トップページ**）。
+Astro によるトップページを実装済みで、配色は方針ドキュメントの推奨案 A（新緑）を既定にしています。
+方針の全体像は [`docs/`](docs/) を参照してください。
 
 ## 方針ドキュメント
 
@@ -24,18 +25,34 @@ Web サイトのフルリニューアルに向けて、**対応方針の策定�
 | 07 | [コンテンツ移行](docs/07-content-migration.md) |
 | 08 | [実装ロードマップ](docs/08-roadmap.md) |
 
-## 技術スタック（予定）
+## 技術スタック
 
 - **[Astro](https://astro.build/)** + **Tailwind CSS** + **TypeScript**
 - ホスティング: **GitHub Pages**（独自ドメイン `codeforsoka.org`）
 
-## 開発（実装フェーズで整備予定）
+## 開発
 
 ```bash
-# 準備中（Phase 1 でプロジェクトを初期化します）
-# pnpm install
-# pnpm dev      # 開発サーバー
-# pnpm build    # 本番ビルド
+pnpm install    # 依存インストール
+pnpm dev        # 開発サーバー（http://localhost:4321）
+pnpm build      # 本番ビルド（dist/ に出力）
+pnpm preview    # ビルド成果物のプレビュー
+pnpm check      # 型・診断チェック
 ```
+
+## ディレクトリ
+
+- `src/pages/` … ページ（`index.astro` がトップ）
+- `src/components/` … UI コンポーネント（Header / Footer / Section / Logo）
+- `src/layouts/BaseLayout.astro` … 共通レイアウト（meta / OGP / JSON-LD）
+- `src/data/site.ts` … サイト設定・掲載コンテンツ（テキストやリンクはここを編集）
+- `src/styles/global.css` … デザイントークン（**配色案の切り替えはこの1ファイル**）
+- `docs/` … リニューアルの方針ドキュメント
+
+## デプロイ
+
+`main` への push で GitHub Actions が自動ビルドし、GitHub Pages へデプロイします
+（[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)）。
+Pull Request では [`ci.yml`](.github/workflows/ci.yml) がビルド・型チェックを実行します。
 
 詳細は [実装ロードマップ](docs/08-roadmap.md) を参照してください。

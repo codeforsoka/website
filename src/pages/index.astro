@@ -1,0 +1,181 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Logo from '../components/Logo.astro';
+import {
+  site,
+  links,
+  about,
+  policies,
+  activity,
+  prototypes,
+  awards,
+} from '../data/site';
+---
+
+<BaseLayout>
+  <!-- Hero -->
+  <section id="top" class="relative overflow-hidden">
+    <div
+      class="pointer-events-none absolute inset-0 -z-10"
+      style="background: radial-gradient(60% 60% at 70% 10%, rgb(var(--color-accent) / 0.5) 0%, transparent 70%);"
+      aria-hidden="true"
+    >
+    </div>
+    <div class="container-page flex flex-col items-center py-20 text-center sm:py-28 lg:py-32">
+      <Logo size={64} withText={false} class="mb-8" />
+      <h1
+        class="font-display text-3xl font-bold leading-tight tracking-tight text-ink sm:text-5xl lg:text-6xl"
+      >
+        ちょっといいミライを<br class="hidden sm:block" />プロトタイプする
+      </h1>
+      <p class="mt-6 max-w-2xl text-base text-muted sm:text-lg">
+        {site.name} は{site.area}を主な活動範囲とするシビックテック団体です。<br class="hidden sm:block"
+        />地域の課題を、みんなで手を動かして解決します。
+      </p>
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+        <a href={links.connpass} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          connpass で参加する
+        </a>
+        <a href="#about" class="btn-ghost">活動を知る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <Section
+    id="about"
+    eyebrow="About"
+    title="Code for SOKA とは"
+    tone="surface"
+  >
+    <div class="max-w-3xl">
+      <p class="text-lg leading-relaxed text-ink">{about.body}</p>
+      <a
+        href={links.code4japan}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-flex items-center gap-1.5 font-medium text-primary hover:text-primary-dark"
+      >
+        → {about.civictechNote}
+      </a>
+    </div>
+  </Section>
+
+  <!-- Policy -->
+  <Section
+    id="policy"
+    eyebrow="Policy"
+    title="活動方針"
+    subtitle="わたしたちが大切にしている3つの姿勢です。"
+  >
+    <div class="grid gap-5 sm:grid-cols-3">
+      {
+        policies.map((p, i) => (
+          <div class="rounded-card border border-line bg-surface p-6">
+            <span class="font-display text-sm font-medium text-primary">
+              0{i + 1}
+            </span>
+            <h3 class="mt-2 font-display text-lg font-medium text-ink">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Activity -->
+  <Section id="activity" eyebrow="Activity" title="活動内容" tone="surface">
+    <div class="rounded-card border border-line bg-base p-6 sm:p-8">
+      <h3 class="font-display text-xl font-medium text-ink">{activity.title}</h3>
+      <p class="mt-3 max-w-3xl leading-relaxed text-muted">{activity.body}</p>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href={links.connpass} target="_blank" rel="noopener noreferrer" class="btn-primary">
+          connpass のイベントを見る
+        </a>
+        <a href={links.minutes} target="_blank" rel="noopener noreferrer" class="btn-ghost">
+          議事録はこちら
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <!-- Prototype -->
+  <Section
+    id="prototype"
+    eyebrow="Prototype"
+    title="プロトタイプ"
+    subtitle="地域の課題に、小さくつくって挑んだ成果物です。"
+  >
+    <div class="grid gap-5 sm:grid-cols-2">
+      {
+        prototypes.map((p) => (
+          <article class="flex flex-col rounded-card border border-line bg-surface p-6">
+            <div
+              class="mb-5 flex h-32 items-center justify-center rounded-lg bg-primary/5 font-display text-xl font-medium text-primary"
+              aria-hidden="true"
+            >
+              {p.name}
+            </div>
+            <h3 class="font-display text-lg font-medium text-ink">{p.name}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.description}</p>
+            {p.href && (
+              <a
+                href={p.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-primary-dark"
+              >
+                詳しく見る →
+              </a>
+            )}
+          </article>
+        ))
+      }
+    </div>
+  </Section>
+
+  <!-- Award -->
+  <Section id="award" eyebrow="Award" title="活動実績" tone="surface">
+    <ul class="grid gap-4 sm:grid-cols-2">
+      {
+        awards.map((a) => (
+          <li class="flex items-start gap-4 rounded-card border border-line bg-base p-6">
+            <span class="mt-0.5 inline-flex shrink-0 items-center rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-ink">
+              受賞
+            </span>
+            <div>
+              <p class="font-display text-lg font-medium text-ink">{a.title}</p>
+              <p class="mt-1 text-sm text-muted">{a.org}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <!-- Join / Contact -->
+  <section id="contact" class="scroll-mt-[var(--header-h)] py-20 sm:py-24">
+    <div class="container-page">
+      <div class="rounded-card bg-primary px-6 py-14 text-center text-white sm:px-12">
+        <p class="eyebrow !text-white/80">Join us</p>
+        <h2 class="mt-2 font-display text-2xl font-medium tracking-tight sm:text-3xl">
+          一緒に、草加のミライを試作しませんか？
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-white/85">
+          エンジニアもそうでない人も歓迎です。まずは connpass のイベントから、お気軽にご参加ください。
+        </p>
+        <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <a
+            href={links.connpass}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn bg-white font-medium text-primary-dark hover:bg-white/90"
+          >
+            connpass で参加する
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
