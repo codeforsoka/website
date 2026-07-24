@@ -21,5 +21,11 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "typescript": "^5.7.2"
+  },
+  "pnpm": {
+    "overrides": {
+      "electron-to-chromium": "1.5.395",
+      "remark-smartypants": "3.0.2"
+    }
   }
 }
